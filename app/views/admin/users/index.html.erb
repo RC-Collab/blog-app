@@ -1,0 +1,26 @@
+<section class="feed-header">
+  <div>
+    <p class="eyebrow">Admin</p>
+    <h1>Users</h1>
+  </div>
+  <%= link_to "Dashboard", admin_root_path, class: "btn btn-outline-secondary" %>
+</section>
+
+<section class="admin-table">
+  <% @users.each do |user| %>
+    <article class="admin-row">
+      <div>
+        <strong><%= user.display_name %></strong>
+        <p><%= user.email %> · <%= user.admin? ? "Admin" : "User" %></p>
+      </div>
+      <div class="post-card-actions">
+        <% if user.admin? %>
+          <%= button_to "Remove Admin", admin_user_path(user, admin: false), method: :patch, class: "btn btn-outline-secondary btn-sm" %>
+        <% else %>
+          <%= button_to "Promote", admin_user_path(user, admin: true), method: :patch, class: "btn btn-primary btn-sm" %>
+        <% end %>
+        <%= button_to "Delete", admin_user_path(user), method: :delete, data: { turbo_confirm: "Delete this user?" }, class: "btn btn-danger btn-sm" unless user == current_user %>
+      </div>
+    </article>
+  <% end %>
+</section>

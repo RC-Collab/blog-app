@@ -1,0 +1,55 @@
+<section class="auth-page">
+  <div class="auth-shell">
+    <div class="auth-panel auth-panel--visual">
+      <p class="eyebrow">Password reset</p>
+      <h1>One-time code required.</h1>
+      <p>Enter the OTP from your email and choose a new password to regain access.</p>
+
+      <div class="auth-reset-card" aria-hidden="true">
+        <span class="auth-reset-card__icon">🔐</span>
+        <span class="skeleton skeleton-line skeleton-line--short"></span>
+        <span class="skeleton skeleton-line skeleton-line--title"></span>
+        <span class="skeleton skeleton-line"></span>
+      </div>
+    </div>
+
+    <div class="auth-panel auth-panel--form">
+      <div class="auth-heading">
+        <p class="eyebrow">Verify OTP</p>
+        <h2>Reset your password</h2>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: "auth-form", data: { turbo: false } }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="form-field">
+          <%= f.label :email, "Email", class: "form-label" %>
+          <%= f.email_field :email, value: resource.email, autocomplete: "email", class: "form-control", placeholder: "your@email.com" %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :otp, "One-time code", class: "form-label" %>
+          <%= f.text_field :otp, autofocus: true, autocomplete: "one-time-code", class: "form-control", placeholder: "Enter OTP from email" %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :password, "New password", class: "form-label" %>
+          <%= f.password_field :password, autocomplete: "new-password", class: "form-control", placeholder: "New password" %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :password_confirmation, "Confirm password", class: "form-label" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", placeholder: "Confirm new password" %>
+        </div>
+
+        <%= f.submit "Verify OTP and update password", class: "btn btn-primary btn-lg auth-submit" %>
+      <% end %>
+
+      <div class="auth-links">
+        <p class="text-muted">Didn’t receive the OTP? Check your spam folder or click Send again.</p>
+        <%= button_to "Send again", password_path(resource_name), params: { user: { email: resource.email } }, method: :post, class: "btn btn-outline-secondary btn-sm" %>
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</section>

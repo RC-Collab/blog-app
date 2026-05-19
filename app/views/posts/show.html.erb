@@ -1,0 +1,90 @@
+<section class="fb-post-shell">
+  <div class="fb-gallery-panel">
+    <% if @post.post_images.any? { |post_image| post_image.image.attached? } %>
+      <div class="swiper post-swiper" data-post-swiper>
+        <div class="swiper-wrapper">
+          <% @post.post_images.each do |post_image| %>
+            <% next unless post_image.image.attached? %>
+            <div class="swiper-slide">
+              <%= image_tag post_image.image, class: "fb-gallery-image", alt: @post.title %>
+            </div>
+          <% end %>
+        </div>
+        <button class="swiper-button-prev" type="button" aria-label="Previous image"></button>
+        <button class="swiper-button-next" type="button" aria-label="Next image"></button>
+      </div>
+      <div class="image-counter" data-image-counter>Image 1 of <%= @post.post_images.count %></div>
+    <% else %>
+      <div class="fb-gallery-empty">
+        <i class="bi bi-image"></i>
+        <span>No images uploaded</span>
+      </div>
+    <% end %>
+  </div>
+
+  <aside class="fb-detail-panel">
+    <div class="feed-card-author">
+      <%= avatar_for(@post.user, size: 52) %>
+      <div>
+        <%= link_to @post.user.display_name, user_path(@post.user), class: "text-link" %>
+        <p class="post-meta"><%= time_ago_in_words(@post.created_at) %> ago</p>
+      </div>
+    </div>
+
+    <h1 class="fb-post-title"><%= @post.title %></h1>
+    <div class="fb-post-body"><%= @post.body %></div>
+
+    <div class="fb-post-stats">
+      <span><i class="bi bi-heart-fill"></i> <%= @post.likes.size %> likes</span>
+      <span><i class="bi bi-chat-dots"></i> <%= @post.comments.size %> comments</span>
+    </div>
+
+    <div class="fb-post-actions">
+      <% if user_signed_in? %>
+        <% if @post.liked_by?(current_user) %>
+          <%= button_to "Liked", post_like_path(@post), method: :delete, class: "action-btn liked" %>
+        <% else %>
+          <%= button_to "Like", post_like_path(@post), method: :post, class: "action-btn" %>
+        <% end %>
+      <% else %>
+        <%= link_to "Login to like", new_user_session_path, class: "action-btn" %>
+      <% end %>
+
+      <button class="action-btn" type="button" data-focus-comment>Comment</button>
+
+      <% if user_signed_in? && (@post.user == current_user || current_user.admin?) %>
+        <%= link_to "Edit", edit_post_path(@post), class: "action-btn" %>
+        <%= button_to "Delete", @post, method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "action-btn action-btn--danger" %>
+      <% end %>
+    </div>
+
+    <section class="comments-section">
+      <h2>Comments</h2>
+
+      <div class="comment-list">
+        <% @comments.each do |comment| %>
+          <article class="comment">
+            <%= avatar_for(comment.user, size: 36, class_name: "avatar avatar--small") %>
+            <div class="comment-bubble">
+              <strong><%= comment.user.display_name %></strong>
+              <p><%= comment.content %></p>
+              <small><%= time_ago_in_words(comment.created_at) %> ago</small>
+              <% if user_signed_in? && (comment.user == current_user || current_user.admin?) %>
+                <%= button_to "Delete", post_comment_path(@post, comment), method: :delete, data: { turbo_confirm: "Delete this comment?" }, class: "comment-delete-button" %>
+              <% end %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+
+      <% if user_signed_in? %>
+        <%= form_with model: [@post, @comment], local: true, class: "comment-form" do |f| %>
+          <%= f.text_area :content, placeholder: "Write a comment...", rows: 2, class: "form-control", data: { comment_input: true } %>
+          <%= f.submit "Post Comment", class: "btn btn-primary" %>
+        <% end %>
+      <% else %>
+        <p><%= link_to "Login", new_user_session_path, class: "text-link" %> to comment.</p>
+      <% end %>
+    </section>
+  </aside>
+</section>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html data-theme="light">
+  <head>
+    <title>My Blog</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg app-navbar">
+      <div class="container">
+        <%= link_to "My Blog", root_path, class: "navbar-brand" %>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="mainNavigation">
+          <ul class="navbar-nav ms-auto">
+            <% if user_signed_in? %>
+              <li class="nav-item">
+                <%= link_to current_user.display_name, profile_path, class: "nav-link nav-welcome" %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "Feed", root_path, class: "nav-link" %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "Profile", profile_path, class: "nav-link" %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "All Posts", posts_path, class: "nav-link" %>
+              </li>
+              <% if current_user.admin? %>
+                <li class="nav-item">
+                  <%= link_to "Admin", admin_root_path, class: "nav-link" %>
+                </li>
+              <% end %>
+              <li class="nav-item dropdown">
+                <button class="nav-link notification-button" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bi bi-bell"></i>
+                  <% if current_user.unread_notifications_count.positive? %>
+                    <span class="notification-badge"><%= current_user.unread_notifications_count %></span>
+                  <% end %>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notification-menu">
+                  <div class="notification-menu__header">
+                    <strong>Notifications</strong>
+                    <%= button_to "Mark read", mark_all_read_notifications_path, method: :patch, class: "link-button" %>
+                  </div>
+                  <% current_user.notifications.includes(:actor, :post).recent.limit(6).each do |notification| %>
+                    <%= link_to post_path(notification.post), class: "dropdown-item #{'is-unread' if notification.unread?}" do %>
+                      <span><%= notification_text(notification) %></span>
+                      <small><%= time_ago_in_words(notification.created_at) %> ago</small>
+                    <% end %>
+                  <% end %>
+                  <%= link_to "View all", notifications_path, class: "dropdown-item dropdown-item--center" %>
+                </div>
+              </li>
+              <li class="nav-item">
+                <%= link_to "New Post", new_post_path, class: "nav-link" %>
+              </li>
+              <li class="nav-item">
+                <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "nav-link btn btn-danger btn-sm", form: { class: "nav-logout-form" } %>
+              </li>
+            <% else %>
+              <li class="nav-item">
+                <%= link_to "Login", new_user_session_path, class: "nav-link" %>
+              </li>
+              <li class="nav-item">
+                <%= link_to "Sign Up", new_user_registration_path, class: "nav-link btn btn-primary btn-sm" %>
+              </li>
+            <% end %>
+            <li class="nav-item">
+              <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Toggle dark mode">
+                <span class="theme-toggle__icon" aria-hidden="true">☾</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <div class="container flash-container">
+      <% if notice %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <%= notice %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+      
+      <% if alert %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <%= alert %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+      <%= yield %>
+    </main>
+
+    <button type="button" class="scroll-top" data-scroll-top aria-label="Scroll to top">↑</button>
+  </body>
+</html>

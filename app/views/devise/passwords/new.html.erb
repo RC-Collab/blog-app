@@ -1,0 +1,38 @@
+<section class="auth-page">
+  <div class="auth-shell">
+    <div class="auth-panel auth-panel--visual">
+      <p class="eyebrow">Password reset</p>
+      <h1>Get back to your writing space.</h1>
+      <p>Enter your email and we will send you a one-time code to reset your password securely. If you don't receive it, check your spam folder or resend from the next page.</p>
+
+      <div class="auth-reset-card" aria-hidden="true">
+        <span class="auth-reset-card__icon">↺</span>
+        <span class="skeleton skeleton-line skeleton-line--short"></span>
+        <span class="skeleton skeleton-line skeleton-line--title"></span>
+        <span class="skeleton skeleton-line"></span>
+      </div>
+    </div>
+
+    <div class="auth-panel auth-panel--form">
+      <div class="auth-heading">
+        <p class="eyebrow">Forgot password</p>
+        <h2>Reset your password</h2>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "auth-form", data: { turbo: false } }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="form-field">
+          <%= f.label :email, class: "form-label" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", placeholder: "you@example.com" %>
+        </div>
+
+        <%= f.submit "Send OTP", class: "btn btn-primary btn-lg auth-submit" %>
+      <% end %>
+
+      <div class="auth-links">
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</section>

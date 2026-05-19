@@ -1,0 +1,19 @@
+<section class="feed-header">
+  <div>
+    <p class="eyebrow">Admin</p>
+    <h1>Posts</h1>
+  </div>
+  <%= link_to "Dashboard", admin_root_path, class: "btn btn-outline-secondary" %>
+</section>
+
+<section class="admin-table">
+  <% @posts.each do |post| %>
+    <article class="admin-row">
+      <div>
+        <strong><%= link_to post.title, post_path(post), class: "text-link" %></strong>
+        <p>By <%= post.user.display_name %> · <%= post.likes.size %> likes · <%= post.comments.size %> comments</p>
+      </div>
+      <%= button_to "Delete", admin_post_path(post), method: :delete, data: { turbo_confirm: "Delete this post?" }, class: "btn btn-danger btn-sm" %>
+    </article>
+  <% end %>
+</section>

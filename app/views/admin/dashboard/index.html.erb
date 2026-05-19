@@ -1,0 +1,37 @@
+<section class="feed-header">
+  <div>
+    <p class="eyebrow">Admin</p>
+    <h1>Dashboard</h1>
+  </div>
+  <div class="post-card-actions">
+    <%= link_to "Users", admin_users_path, class: "btn btn-outline-secondary" %>
+    <%= link_to "Posts", admin_posts_path, class: "btn btn-outline-secondary" %>
+    <%= link_to "Comments", admin_comments_path, class: "btn btn-outline-secondary" %>
+  </div>
+</section>
+
+<section class="admin-stats">
+  <article><strong><%= @users_count %></strong><span>Users</span></article>
+  <article><strong><%= @posts_count %></strong><span>Posts</span></article>
+  <article><strong><%= @comments_count %></strong><span>Comments</span></article>
+  <article><strong><%= @likes_count %></strong><span>Likes</span></article>
+</section>
+
+<section class="admin-grid">
+  <div class="card">
+    <div class="card-body">
+      <h2 class="card-title">Recent Users</h2>
+      <% @recent_users.each do |user| %>
+        <p><%= user.display_name %> · <%= user.email %></p>
+      <% end %>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <h2 class="card-title">Recent Posts</h2>
+      <% @recent_posts.each do |post| %>
+        <p><%= link_to post.title, post_path(post), class: "text-link" %> by <%= post.user.display_name %></p>
+      <% end %>
+    </div>
+  </div>
+</section>

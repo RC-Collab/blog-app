@@ -1,0 +1,54 @@
+<section class="auth-page">
+  <div class="auth-shell">
+    <div class="auth-panel auth-panel--visual">
+      <p class="eyebrow">Welcome back</p>
+      <h1>Pick up where your last idea left off.</h1>
+      <p>Sign in to draft, publish, and manage your blog posts from a calm writing space.</p>
+
+      <div class="auth-preview-card">
+        <span class="auth-preview-card__image"></span>
+        <span class="skeleton skeleton-line skeleton-line--short"></span>
+        <span class="skeleton skeleton-line skeleton-line--title"></span>
+        <span class="skeleton skeleton-line"></span>
+        <span class="skeleton skeleton-line skeleton-line--medium"></span>
+      </div>
+    </div>
+
+    <div class="auth-panel auth-panel--form">
+      <div class="auth-heading">
+        <p class="eyebrow">Login</p>
+        <h2>Sign in to My Blog</h2>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "auth-form" }) do |f| %>
+        <div class="form-field">
+          <%= f.label :email, class: "form-label" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", placeholder: "you@example.com" %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :password, class: "form-label" %>
+          <div class="password-field">
+            <%= f.password_field :password, autocomplete: "current-password", class: "form-control", placeholder: "Enter your password" %>
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Show password">
+              <i class="bi bi-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <% if devise_mapping.rememberable? %>
+          <label class="check-row">
+            <%= f.check_box :remember_me %>
+            <span>Remember me</span>
+          </label>
+        <% end %>
+
+        <%= f.submit "Log in", class: "btn btn-primary btn-lg auth-submit" %>
+      <% end %>
+
+      <div class="auth-links">
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</section>

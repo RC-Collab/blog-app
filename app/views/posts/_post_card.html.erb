@@ -1,0 +1,17 @@
+<article class="card post-list-card <%= 'post-list-card--has-image' if post.first_image&.image&.attached? %>">
+  <% if post.first_image&.image&.attached? %>
+    <div class="post-list-card__layout">
+      <div class="post-list-card__image-panel">
+        <%= image_tag post.first_image.image, class: "feed-card-image post-list-card__image", alt: post.title %>
+      </div>
+
+      <div class="card-body">
+        <%= render "posts/post_card_body", post: post %>
+      </div>
+    </div>
+  <% else %>
+    <div class="card-body">
+      <%= render "posts/post_card_body", post: post %>
+    </div>
+  <% end %>
+</article>

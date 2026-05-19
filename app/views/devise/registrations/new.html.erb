@@ -1,0 +1,65 @@
+<section class="auth-page">
+  <div class="auth-shell auth-shell--reverse">
+    <div class="auth-panel auth-panel--visual">
+      <p class="eyebrow">Start writing</p>
+      <h1>Create a beautiful home for your thoughts.</h1>
+      <p>Join the blog and turn drafts into polished posts with a clean, focused interface.</p>
+
+      <div class="auth-preview-stack">
+        <div class="auth-mini-card"></div>
+        <div class="auth-mini-card"></div>
+        <div class="auth-mini-card"></div>
+      </div>
+    </div>
+
+    <div class="auth-panel auth-panel--form">
+      <div class="auth-heading">
+        <p class="eyebrow">Sign up</p>
+        <h2>Create your account</h2>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "auth-form" }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="form-field">
+          <%= f.label :name, "Name", class: "form-label" %>
+          <%= f.text_field :name, autofocus: true, autocomplete: "name", class: "form-control", placeholder: "Your full name" %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :email, class: "form-label" %>
+          <%= f.email_field :email, autocomplete: "email", class: "form-control", placeholder: "you@example.com" %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :password, class: "form-label" %>
+          <% if @minimum_password_length %>
+            <span class="form-hint"><%= @minimum_password_length %> characters minimum</span>
+          <% end %>
+          <div class="password-field">
+            <%= f.password_field :password, autocomplete: "new-password", class: "form-control", placeholder: "Create a password" %>
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Show password">
+              <i class="bi bi-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :password_confirmation, class: "form-label" %>
+          <div class="password-field">
+            <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", placeholder: "Confirm your password" %>
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Show password">
+              <i class="bi bi-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <%= f.submit "Create account", class: "btn btn-primary btn-lg auth-submit" %>
+      <% end %>
+
+      <div class="auth-links">
+        <%= render "devise/shared/links" %>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+<% if posts.empty? %>
+  <section class="empty-state">
+    <h2><%= empty_title %></h2>
+    <p><%= empty_message %></p>
+  </section>
+<% else %>
+  <section class="post-list" aria-label="Blog posts">
+    <% posts.each do |post| %>
+      <%= render "posts/post_card", post: post %>
+    <% end %>
+  </section>
+<% end %>

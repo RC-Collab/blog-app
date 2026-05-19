@@ -1,0 +1,6 @@
+<%= form_with url: url, method: :get, local: true, class: "feed-filters" do |f| %>
+  <%= f.search_field :q, value: params[:q], placeholder: "Search posts", class: "form-control" %>
+  <%= f.select :date_filter, [["Any time", ""], ["Today", "today"], ["This week", "week"], ["This month", "month"]], { selected: params[:date_filter] }, class: "form-control" %>
+  <%= f.select :sort, [["Newest", ""], ["Most liked", "most_liked"], ["Most commented", "most_commented"]], { selected: params[:sort] }, class: "form-control" %>
+  <%= f.submit "Apply", class: "btn btn-primary" %>
+<% end %>

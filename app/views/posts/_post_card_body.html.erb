@@ -1,0 +1,32 @@
+<div class="feed-card-author">
+  <%= avatar_for(post.user, size: 44) %>
+  <div>
+    <%= link_to post.user.display_name, user_path(post.user), class: "text-link" %>
+    <p class="post-meta"><%= time_ago_in_words(post.created_at) %> ago</p>
+  </div>
+</div>
+
+<h2 class="card-title">
+  <%= link_to post.title, post_path(post), class: "text-link text-link--heading" %>
+</h2>
+
+<p class="card-text"><%= post_preview(post) %></p>
+
+<div class="feed-card-stats">
+  <span><i class="bi bi-heart-fill"></i> <%= post.likes.size %></span>
+  <span><i class="bi bi-chat-dots"></i> <%= post.comments.size %></span>
+</div>
+
+<div class="post-card-actions">
+  <%= link_to "Read More", post_path(post), class: "btn btn-primary btn-sm" %>
+  <% if user_signed_in? %>
+    <% if post.liked_by?(current_user) %>
+      <%= button_to "Liked", post_like_path(post), method: :delete, class: "btn btn-outline-secondary btn-sm" %>
+    <% else %>
+      <%= button_to "Like", post_like_path(post), method: :post, class: "btn btn-outline-secondary btn-sm" %>
+    <% end %>
+  <% end %>
+  <% if user_signed_in? && post.user == current_user %>
+    <%= link_to "Edit", edit_post_path(post), class: "btn btn-outline-secondary btn-sm" %>
+  <% end %>
+</div>

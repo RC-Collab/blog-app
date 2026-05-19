@@ -1,0 +1,27 @@
+<section class="feed-header">
+  <div>
+    <p class="eyebrow">Inbox</p>
+    <h1>Notifications</h1>
+  </div>
+  <%= button_to "Mark all read", mark_all_read_notifications_path, method: :patch, class: "btn btn-primary" %>
+</section>
+
+<section class="notification-list">
+  <% if @notifications.any? %>
+    <% @notifications.each do |notification| %>
+      <%= link_to post_path(notification.post), class: "notification-row #{'is-unread' if notification.unread?}" do %>
+        <%= avatar_for(notification.actor, size: 44) %>
+        <div>
+          <strong><%= notification_text(notification) %></strong>
+          <p><%= notification.post.title %></p>
+          <small><%= time_ago_in_words(notification.created_at) %> ago</small>
+        </div>
+      <% end %>
+    <% end %>
+  <% else %>
+    <div class="empty-state">
+      <h2>No notifications yet</h2>
+      <p>Likes and comments on your posts will appear here.</p>
+    </div>
+  <% end %>
+</section>

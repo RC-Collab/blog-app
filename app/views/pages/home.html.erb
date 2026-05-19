@@ -1,0 +1,2 @@
+<%= render "posts/feed", posts: @posts, empty_title: "No posts yet", empty_message: "Be the first person to share a blog post." %>
+<%== pagy_nav(@pagy) if @pagy.pages > 1 %>

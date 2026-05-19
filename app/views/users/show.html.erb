@@ -1,0 +1,1 @@
+<%= render "profile", user: @user, posts: @posts, own_profile: user_signed_in? && @user == current_user, total_posts: @total_posts, total_likes_received: @total_likes_received, total_comments_received: @total_comments_received %>

@@ -1,0 +1,82 @@
+<section class="profile-cover">
+  <div class="profile-cover__avatar">
+    <%= avatar_for(user, size: 112, class_name: "avatar avatar--xl") %>
+  </div>
+
+  <div class="profile-summary">
+    <p class="eyebrow"><%= own_profile ? "Your profile" : "Author profile" %></p>
+    <h1><%= user.display_name %></h1>
+    <p><%= user.bio.presence || "No bio added yet." %></p>
+  </div>
+
+  <% if own_profile %>
+    <div class="profile-actions">
+      <%= link_to "Edit Profile", edit_profile_path, class: "btn btn-primary" %>
+      <%= link_to "New Post", new_post_path, class: "btn btn-outline-secondary" %>
+    </div>
+  <% end %>
+</section>
+
+<section class="profile-stats-grid">
+  <article>
+    <strong><%= total_posts %></strong>
+    <span>Posts</span>
+  </article>
+  <article>
+    <strong><%= total_likes_received %></strong>
+    <span>Likes received</span>
+  </article>
+  <article>
+    <strong><%= total_comments_received %></strong>
+    <span>Comments received</span>
+  </article>
+</section>
+
+<section class="profile-details-panel">
+  <h2>About</h2>
+  <dl class="profile-details">
+    <div>
+      <dt>Email</dt>
+      <dd><%= user.email %></dd>
+    </div>
+    <div>
+      <dt>Address</dt>
+      <dd><%= user.address.presence || "Not added" %></dd>
+    </div>
+    <div>
+      <dt>Contact</dt>
+      <dd><%= user.contact_number.presence || "Not added" %></dd>
+    </div>
+    <div>
+      <dt>Gender</dt>
+      <dd><%= user.gender.presence || "Not added" %></dd>
+    </div>
+  </dl>
+</section>
+
+<section class="section-heading">
+  <div>
+    <p class="eyebrow">Posts</p>
+    <h2><%= own_profile ? "Your posts" : "#{user.display_name}'s posts" %></h2>
+  </div>
+</section>
+
+<% if posts.any? %>
+  <section class="profile-post-grid">
+    <% posts.each do |post| %>
+      <%= link_to post_path(post), class: "profile-post-tile" do %>
+        <% if post.first_image&.image&.attached? %>
+          <%= image_tag post.first_image.image, alt: post.title %>
+        <% else %>
+          <span><%= post.title.first.to_s.upcase %></span>
+        <% end %>
+        <strong><%= post.title %></strong>
+      <% end %>
+    <% end %>
+  </section>
+<% else %>
+  <section class="empty-state">
+    <h2>No posts yet</h2>
+    <p><%= own_profile ? "Write your first post from your profile." : "This user has not shared any posts yet." %></p>
+  </section>
+<% end %>

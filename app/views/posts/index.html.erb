@@ -1,0 +1,29 @@
+<section class="feed-header">
+  <div>
+    <p class="eyebrow">Community</p>
+    <h1>All posts</h1>
+    <p class="lead">Read what everyone is sharing.</p>
+  </div>
+
+  <% if user_signed_in? %>
+    <%= link_to "Create Post", new_post_path, class: "btn btn-primary" %>
+  <% else %>
+    <%= link_to "Login to Post", new_user_session_path, class: "btn btn-primary" %>
+  <% end %>
+</section>
+
+<% if user_signed_in? %>
+  <section class="composer-card">
+    <div class="feed-card-author">
+      <%= avatar_for(current_user, size: 48) %>
+      <strong><%= current_user.display_name %></strong>
+    </div>
+    <%= render "form", post: @post, submit_text: "Post" %>
+  </section>
+<% end %>
+
+<%= render "shared/feed_filters", url: posts_path %>
+
+<%= render "feed", posts: @posts, empty_title: "No posts yet", empty_message: "Be the first to create a post." %>
+
+<%== pagy_nav(@pagy) if @pagy.pages > 1 %>
